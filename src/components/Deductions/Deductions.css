@@ -1,0 +1,115 @@
+.deductions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+.deductions__cta {
+  padding: 10px 18px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.deductions__summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .deductions__summary {
+    grid-template-columns: 1fr;
+  }
+
+  .deductions__item {
+    grid-template-columns: auto 1fr;
+    row-gap: 6px;
+  }
+
+  .deductions__item-amount,
+  .deductions__item-status {
+    justify-self: start;
+  }
+}
+
+
+.deductions__list {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.deductions__list-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.deductions__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deductions__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.deductions__item:hover {
+  background: var(--color-bg);
+}
+
+.deductions__item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deductions__item-icon--verified { background: var(--color-success-bg); color: var(--color-success); }
+.deductions__item-icon--pending { background: var(--color-warning-bg); color: var(--color-warning); }
+
+.deductions__item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.deductions__item-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.deductions__item-note {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.deductions__item-amount {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.deductions__item-status {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+}
+
+.deductions__item-status--verified { background: var(--color-success-bg); color: var(--color-success); }
+.deductions__item-status--pending { background: var(--color-warning-bg); color: var(--color-warning); }
