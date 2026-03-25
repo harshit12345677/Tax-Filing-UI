@@ -1,12 +1,27 @@
 import { Search, Bell, MessageSquare, ChevronDown } from 'lucide-react';
 import './Header.css';
 
-function Header({ onToggleAssistant }) {
+const accountNames = {
+  '1': 'Raj Mehta',
+  '2': 'Sunita Kapoor',
+  '3': 'Patel Trading Co.',
+  '4': 'Dr. Anika Sharma',
+  '5': 'Verma & Sons LLP',
+  '6': 'Priya Nair',
+};
+
+function Header({ onToggleAssistant, accountId }) {
+  const clientName = accountId ? accountNames[accountId] : null;
+
   return (
     <header className="header">
       <div className="header__left">
-        <h1 className="header__title">Tax Filing Dashboard</h1>
-        <span className="header__subtitle">Tax Year 2024</span>
+        <h1 className="header__title">
+          {clientName ? `${clientName}` : 'Tax Filing Dashboard'}
+        </h1>
+        <span className="header__subtitle">
+          {clientName ? 'FY 2024-25 · ITR Filing' : 'Tax Year 2024'}
+        </span>
       </div>
 
       <div className="header__center">
@@ -29,8 +44,8 @@ function Header({ onToggleAssistant }) {
           <span className="header__notification-badge">3</span>
         </button>
         <div className="header__user">
-          <div className="header__user-avatar">JD</div>
-          <span className="header__user-name">John</span>
+          <div className="header__user-avatar">CA</div>
+          <span className="header__user-name">Anand</span>
           <ChevronDown size={16} className="header__user-chevron" />
         </div>
       </div>

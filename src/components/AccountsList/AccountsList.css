@@ -1,0 +1,287 @@
+.accounts-list {
+  padding: 28px 32px;
+  max-width: 1200px;
+}
+
+/* Header */
+.accounts-list__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.accounts-list__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.accounts-list__subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.accounts-list__header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.accounts-list__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.accounts-list__btn--secondary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.accounts-list__btn--secondary:hover {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+.accounts-list__btn--primary {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: #fff;
+}
+
+.accounts-list__btn--primary:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Search */
+.accounts-list__search-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.accounts-list__search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+}
+
+.accounts-list__search {
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 14px 10px 42px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.accounts-list__search:focus {
+  border-color: var(--color-primary-light);
+}
+
+/* Summary strip */
+.accounts-list__summary {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  width: fit-content;
+}
+
+.accounts-list__summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+}
+
+.accounts-list__summary-item:first-child {
+  padding-left: 0;
+}
+
+.accounts-list__summary-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--color-border);
+}
+
+.accounts-list__summary-count {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.accounts-list__summary-count--success { color: var(--color-success); }
+.accounts-list__summary-count--warning { color: var(--color-warning); }
+.accounts-list__summary-count--danger  { color: var(--color-danger); }
+.accounts-list__summary-count--muted   { color: var(--color-text-muted); }
+
+.accounts-list__summary-label {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+/* Table */
+.accounts-list__table-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.accounts-list__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.accounts-list__thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.accounts-list__row {
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.accounts-list__row:last-child {
+  border-bottom: none;
+}
+
+.accounts-list__row:hover {
+  background: rgba(20, 184, 166, 0.04);
+}
+
+.accounts-list__row td {
+  padding: 14px 16px;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  vertical-align: middle;
+}
+
+/* Client cell */
+.accounts-list__client {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.accounts-list__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.accounts-list__avatar--success { background: var(--color-success-bg); color: var(--color-success); }
+.accounts-list__avatar--warning { background: var(--color-warning-bg); color: var(--color-warning); }
+.accounts-list__avatar--danger  { background: var(--color-danger-bg);  color: var(--color-danger); }
+.accounts-list__avatar--muted   { background: #f1f5f9; color: var(--color-text-muted); }
+
+.accounts-list__client-name {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.accounts-list__client-year {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.accounts-list__pan {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.accounts-list__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.accounts-list__income {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.accounts-list__due {
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+}
+
+/* Status badge */
+.accounts-list__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.accounts-list__status--success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.accounts-list__status--warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.accounts-list__status--danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.accounts-list__status--muted {
+  background: #f1f5f9;
+  color: var(--color-text-muted);
+}
+
+.accounts-list__chevron {
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.accounts-list__row:hover .accounts-list__chevron {
+  color: var(--color-primary);
+}

@@ -103,6 +103,73 @@
   margin-top: 1px;
 }
 
+/* Back button */
+.sidebar__back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 12px 0;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-sidebar-text);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.sidebar__back-btn:hover {
+  background: var(--color-sidebar-hover);
+  color: #fff;
+}
+
+/* Client chip */
+.sidebar__client-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 12px 4px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar__client-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar__client-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar__client-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar__client-pan {
+  font-size: 10px;
+  color: var(--color-sidebar-text);
+  letter-spacing: 0.05em;
+}
+
 /* Navigation */
 .sidebar__nav {
   flex: 1;

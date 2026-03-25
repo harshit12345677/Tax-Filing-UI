@@ -6,7 +6,13 @@ import {
   Upload,
   CheckCircle2,
   AlertCircle,
-  Clock
+  Clock,
+  FileCheck,
+  Building2,
+  BarChart2,
+  ShieldCheck,
+  LineChart,
+  Bell,
 } from 'lucide-react';
 import {
   PieChart, Pie, ResponsiveContainer,
@@ -18,7 +24,7 @@ import './Dashboard.css';
 const summaryCards = [
   {
     title: 'Total Income',
-    value: '$142,580',
+    value: '₹18,50,000',
     change: '+12.5%',
     changeType: 'positive',
     icon: DollarSign,
@@ -26,7 +32,7 @@ const summaryCards = [
   },
   {
     title: 'Tax Liability',
-    value: '$31,245',
+    value: '₹3,24,500',
     change: '+8.2%',
     changeType: 'negative',
     icon: TrendingDown,
@@ -34,7 +40,7 @@ const summaryCards = [
   },
   {
     title: 'Deductions',
-    value: '$24,830',
+    value: '₹2,10,000',
     change: '+15.3%',
     changeType: 'positive',
     icon: Receipt,
@@ -42,48 +48,99 @@ const summaryCards = [
   },
   {
     title: 'Refund Estimate',
-    value: '$3,420',
-    change: '-2.1%',
-    changeType: 'negative',
+    value: '₹28,400',
+    change: '+5.1%',
+    changeType: 'positive',
     icon: DollarSign,
     color: 'info',
   },
 ];
 
 const incomeData = [
-  { name: 'Salary', value: 95000, fill: '#0f766e' },
-  { name: 'Freelance', value: 28580, fill: '#22c55e' },
-  { name: 'Investments', value: 12000, fill: '#f59e0b' },
-  { name: 'Other', value: 7000, fill: '#3b82f6' },
+  { name: 'Salary', value: 1200000, fill: '#0f766e' },
+  { name: 'Freelance', value: 350000, fill: '#22c55e' },
+  { name: 'Investments', value: 180000, fill: '#f59e0b' },
+  { name: 'Other', value: 120000, fill: '#3b82f6' },
 ];
 
 const monthlyTaxData = [
-  { month: 'Jan', income: 11800, tax: 2600 },
-  { month: 'Feb', income: 11200, tax: 2450 },
-  { month: 'Mar', income: 12500, tax: 2800 },
-  { month: 'Apr', income: 13100, tax: 2950 },
-  { month: 'May', income: 11900, tax: 2600 },
-  { month: 'Jun', income: 12800, tax: 2850 },
-  { month: 'Jul', income: 11600, tax: 2500 },
-  { month: 'Aug', income: 12200, tax: 2700 },
-  { month: 'Sep', income: 13500, tax: 3050 },
-  { month: 'Oct', income: 11400, tax: 2450 },
-  { month: 'Nov', income: 12000, tax: 2650 },
-  { month: 'Dec', income: 8580, tax: 1640 },
+  { month: 'Apr', income: 155000, tax: 28000 },
+  { month: 'May', income: 148000, tax: 26500 },
+  { month: 'Jun', income: 162000, tax: 30000 },
+  { month: 'Jul', income: 155000, tax: 28500 },
+  { month: 'Aug', income: 160000, tax: 29000 },
+  { month: 'Sep', income: 170000, tax: 32000 },
+  { month: 'Oct', income: 158000, tax: 28800 },
+  { month: 'Nov', income: 152000, tax: 27000 },
+  { month: 'Dec', income: 165000, tax: 31000 },
+  { month: 'Jan', income: 145000, tax: 25500 },
+  { month: 'Feb', income: 158000, tax: 28000 },
+  { month: 'Mar', income: 172000, tax: 32200 },
+];
+
+const quickActions = [
+  {
+    icon: FileCheck,
+    label: 'File Income Tax Return (ITR)',
+    description: 'Start the process of filing your ITR for salaried individuals',
+    color: 'success',
+  },
+  {
+    icon: FileText,
+    label: 'File GST Return',
+    description: 'File GSTR-1, GSTR-3B, or other GST returns for your business',
+    color: 'info',
+  },
+  {
+    icon: BarChart2,
+    label: 'Tax Calculation & Planning',
+    description: 'Calculate tax liability and explore tax-saving options',
+    color: 'warning',
+  },
+  {
+    icon: Building2,
+    label: 'Business Tax Filing',
+    description: 'File ITR for business/professional income',
+    color: 'success',
+  },
+  {
+    icon: Upload,
+    label: 'Upload Form 16/26AS',
+    description: 'Upload tax documents for automated data extraction',
+    color: 'neutral',
+  },
+  {
+    icon: ShieldCheck,
+    label: 'GST Compliance Check',
+    description: 'Review GST compliance and pending returns',
+    color: 'purple',
+  },
+  {
+    icon: LineChart,
+    label: 'Tax Audit Preparation',
+    description: 'Prepare for tax audit under Section 44AB',
+    color: 'purple-light',
+  },
+  {
+    icon: Bell,
+    label: 'Notice Response',
+    description: 'Respond to income tax or GST notices',
+    color: 'pink',
+  },
 ];
 
 const recentActivity = [
   {
     icon: Upload,
     iconColor: 'primary',
-    title: 'W-2 Form Uploaded',
-    description: 'Employer: TechCorp Inc.',
+    title: 'Form 16 Uploaded',
+    description: 'Employer: Infosys Ltd.',
     time: '2 hours ago',
   },
   {
     icon: CheckCircle2,
     iconColor: 'success',
-    title: 'Form 1040 Completed',
+    title: 'ITR-1 Draft Saved',
     description: 'All required fields filled',
     time: '1 day ago',
   },
@@ -91,26 +148,36 @@ const recentActivity = [
     icon: AlertCircle,
     iconColor: 'warning',
     title: 'Missing Document',
-    description: '1099-INT from First National Bank',
+    description: 'Bank Statement – HDFC (Q4)',
     time: '2 days ago',
   },
   {
     icon: FileText,
     iconColor: 'info',
-    title: 'Schedule C Generated',
-    description: 'Freelance income reported',
+    title: 'Computation Generated',
+    description: 'Tax liability: ₹3,24,500',
     time: '3 days ago',
   },
   {
     icon: Clock,
     iconColor: 'danger',
     title: 'Filing Deadline Reminder',
-    description: 'Federal return due April 15, 2025',
+    description: 'ITR due: July 31, 2025',
     time: '5 days ago',
   },
 ];
 
-function Dashboard() {
+const accountNames = {
+  '1': 'Raj Mehta',
+  '2': 'Sunita Kapoor',
+  '3': 'Patel Trading Co.',
+  '4': 'Dr. Anika Sharma',
+  '5': 'Verma & Sons LLP',
+  '6': 'Priya Nair',
+};
+
+function Dashboard({ accountId }) {
+  const clientName = accountNames[accountId] || 'Client';
   return (
     <div className="dashboard">
       {/* Summary Cards */}
@@ -151,7 +218,7 @@ function Dashboard() {
                     stroke="none"
                   />
                   <Tooltip
-                    formatter={(value) => `$${value.toLocaleString()}`}
+                    formatter={(value) => `₹${value.toLocaleString('en-IN')}`}
                     contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '13px' }}
                   />
                 </PieChart>
@@ -162,7 +229,7 @@ function Dashboard() {
                 <div key={item.name} className="chart-card__legend-item">
                   <span className="chart-card__legend-dot" style={{ background: item.fill }} />
                   <span className="chart-card__legend-label">{item.name}</span>
-                  <span className="chart-card__legend-value">${item.value.toLocaleString()}</span>
+                  <span className="chart-card__legend-value">₹{item.value.toLocaleString('en-IN')}</span>
                 </div>
               ))}
             </div>
@@ -172,17 +239,17 @@ function Dashboard() {
         {/* Monthly Tax Overview */}
         <div className="chart-card">
           <div className="chart-card__header">
-            <h3 className="chart-card__title">Monthly Tax Overview</h3>
-            <span className="chart-card__subtitle">Income vs Tax</span>
+            <h3 className="chart-card__title">Monthly Overview</h3>
+            <span className="chart-card__subtitle">Income vs Tax (FY 2024-25)</span>
           </div>
           <div className="chart-card__content">
               <ResponsiveContainer width="100%" height={280}>
               <BarChart data={monthlyTaxData} barGap={2} barCategoryGap="20%">
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 12, fill: '#94a3b8' }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
+                <YAxis tick={{ fontSize: 12, fill: '#94a3b8' }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <Tooltip
-                  formatter={(value) => `$${value.toLocaleString()}`}
+                  formatter={(value) => `₹${value.toLocaleString('en-IN')}`}
                   contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '13px' }}
                 />
                 <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: '13px', paddingTop: '8px' }} />
@@ -191,6 +258,31 @@ function Dashboard() {
               </BarChart>
             </ResponsiveContainer>
 
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="dashboard__quick-actions">
+        <div className="quick-actions-card">
+          <div className="quick-actions-card__header">
+            <h3 className="quick-actions-card__title">Quick Actions</h3>
+            <p className="quick-actions-card__subtitle">
+              Select an action below to create an intelligent execution plan for {clientName}
+            </p>
+          </div>
+          <div className="quick-actions-card__grid">
+            {quickActions.map((action) => (
+              <button key={action.label} className={`quick-action quick-action--${action.color}`}>
+                <div className={`quick-action__icon-wrap quick-action__icon-wrap--${action.color}`}>
+                  <action.icon size={20} />
+                </div>
+                <div className="quick-action__text">
+                  <span className="quick-action__label">{action.label}</span>
+                  <span className="quick-action__desc">{action.description}</span>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </div>
